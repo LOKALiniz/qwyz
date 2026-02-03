@@ -1,0 +1,124 @@
+/* Temel Ayarlar */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+    height: 100vh; background: #050505; display: flex; 
+    justify-content: center; align-items: center; 
+    font-family: 'Poppins', sans-serif; overflow: hidden; 
+    transition: 1s ease-in-out; color: rgb(255, 255, 255);
+}
+
+.main-container { z-index: 50; width: 100%; display: flex; justify-content: center; }
+
+/* Cam Kart Tasarımı */
+.glass-card { 
+    background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); 
+    border: 2px solid rgba(255, 0, 0, 0.3); padding: 50px 30px; 
+    border-radius: 30px; text-align: center; width: 380px; min-height: 400px;
+    display: flex; flex-direction: column; justify-content: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.hidden { display: none !important; }
+
+/* Kan Kırmızısı Kalp Butonu */
+.heart-wrapper { margin-top: 50px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.css-heart {
+    position: relative; width: 60px; height: 60px; background-color: #00eeff; 
+    transform: rotate(-45deg); animation: pulseHeart 1.2s infinite;
+    box-shadow: 0 0 20px #0011ff;
+}
+.css-heart::before, .css-heart::after {
+    content: ""; position: absolute; width: 60px; height: 60px;
+    background-color: #00eeff; border-radius: 50%;
+}
+.css-heart::before { top: -30px; left: 0; }
+.css-heart::after { top: 0; left: 30px; }
+@keyframes pulseHeart { 0%, 100% { transform: rotate(-45deg) scale(1); } 50% { transform: rotate(-45deg) scale(1.2); } }
+.click-text { margin-top: 50px; color: #00b7ff; font-weight: bold; text-shadow: 0 0 10px #ff0000; }
+/* Mevcut .bg-yes kısmını bununla değiştir */
+.bg-yes {
+    animation: pinkFlow 8s infinite alternate !important; /* 8 saniyede bir yumuşak geçiş yapar */
+    transition: background-color 2s ease-in-out;
+}
+
+/* Pembe tonları arasında gezen animasyon */
+@keyframes pinkFlow {
+    0% {
+        background-color: #ffc0cb; /* Pastel Pembe */
+    }
+    33% {
+        background-color: #ff85e1; /* Barbie Pembesi */
+    }
+    66% {
+        background-color: #f48fb1; /* Şeker Pembesi */
+    }
+    100% {
+        background-color: #f8bbd0; /* Gül Kurusu Pembe */
+    }
+}
+
+/* Barışma anında kartın rengi de biraz daha şeffaf ve uyumlu olsun */
+.bg-yes .glass-card {
+    background: rgba(255, 255, 255, 0.3);
+    color: #4a0033;
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(219, 68, 182, 0.3);
+}
+
+/* KORKU MODU (HAYIR) - KANLI VE KARANLIK */
+.bg-no {
+    background: #2b0000 !important; 
+    animation: shake 0.1s infinite, pulsatingBlood 4s infinite alternate !important;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes pulsatingBlood {
+    0% { background-color: #2b0000; }
+    50% { background-color: #610000; }
+    100% { background-color: #2b0000; }
+}
+
+/* Kan Sıçrama Efekti (JS ile oluşturulan) */
+.blood-splash {
+    position: fixed; background: #8a0303; border-radius: 50%;
+    pointer-events: none; z-index: 200; animation: splash 0.5s ease-out forwards;
+}
+@keyframes splash {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+}
+
+/* Canavar Efektleri */
+.monster {
+    position: absolute; font-size: 110px; opacity: 0.8; pointer-events: none;
+    animation: monsterMove 2s infinite alternate, monsterGlow 1s infinite alternate;
+    z-index: 30;
+}
+@keyframes monsterGlow { 0% { text-shadow: 0 0 10px red; } 100% { text-shadow: 0 0 40px #ff0000, 0 0 60px #000; } }
+@keyframes monsterMove { to { transform: scale(1.4) translate(40px, -20px); } }
+
+/* Modal Tasarımı */
+#custom-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-hidden { opacity: 0; pointer-events: none; }
+.modal-content { 
+    background: #0a0a0a; padding: 40px; border-radius: 25px; 
+    border: 3px solid #ff0000; text-align: center; max-width: 90%;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+}
+.modal-btns button { margin: 15px; padding: 14px 25px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; }
+#modal-confirm { background: #ff0000; color: white; }
+
+/* Butonlar */
+.answer-btn { padding: 14px 35px; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; margin-top: 25px; font-size: 1rem; transition: 0.3s; }
+.yes { background: #ff0000; color: white; box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4); }
+.no { background: #333; color: white; }
+
+/* Yağmur Efekti */
+.floating { position: absolute; font-size: 40px; top: -60px; pointer-events: none; animation: floatDown 4s linear forwards; }
+@keyframes floatDown { to { top: 110vh; transform: rotate(720deg) translateX(50px); } }
+
+/* Sarsıntı ve Saat */
+@keyframes shake { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-2px, 2px); } 100% { transform: translate(1px, -1px); } }
+#clock { position: absolute; bottom: 25px; font-size: 1.6rem; letter-spacing: 3px; opacity: 0.5; font-weight: 300; }
+#lightning-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }

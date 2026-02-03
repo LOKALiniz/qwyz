@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dostluk Kurtarma Operasyonu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="body">
+    <canvas id="lightning-canvas"></canvas>
+    <div id="effect-layer"></div>
+    <div id="monster-layer"></div>
+
+    <div id="custom-modal" class="modal-hidden">
+        <div class="modal-content">
+            <p id="modal-text"></p>
+            <div class="modal-btns">
+                <button id="modal-confirm">Kesin Kararım</button>
+                <button id="modal-cancel">Bi' düşüneyim</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="glass-card">
+            <div id="step-1">
+                <h1 class="glow-text">Yine mi küstük? 🙄</h1>
+                <p>Aramızdaki soğuk savaşı bitirmek için...</p>
+                <div id="start-btn" class="heart-wrapper">
+                    <div class="css-heart"></div>
+                    <p class="click-text">Sistemi Resetle</p>
+                </div>
+            </div>
+
+            <div id="step-2" class="hidden">
+                <h2 class="question">Bu Tribi Burda Bitirelim mi Nisa?</h2>
+                <div class="btn-group">
+                    <button id="yes-trigger" class="answer-btn yes">BARIŞALIM ✅</button>
+                    <button id="no-trigger" class="answer-btn no">TRİBE DEVAM ✋</button>
+                </div>
+            </div>
+
+            <div id="step-3" class="hidden">
+                <h2 id="final-title"></h2>
+                <p id="final-response"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="clock">00:00:00</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
